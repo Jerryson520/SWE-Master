@@ -1,0 +1,60 @@
+agent:
+  type: cc-agent
+  tools:
+  - tool: Bash
+    config:
+      timeout: 120
+      max_timeout: 300
+  - tool: Read
+    config:
+      max_view_lines: 500
+  - tool: Write
+  - tool: Edit
+  - tool: Grep
+  - tool: Glob
+  system_template: You are a software-engineering agent working in {{cwd}}. Use the
+    tools to inspect the repository, make focused changes, and validate them. The
+    repository environment is offline. Do not access external solutions or private
+    evaluation artifacts. Give a final answer when finished.
+  instance_template: 'Fix the following issue:
+
+
+    {{task}}'
+  step_limit: 150
+  max_observation_length: 40000
+  tool_parallel_workers: 4
+  show_context_usage: false
+  antihack:
+    enabled: true
+environment:
+  startup_timeout: 600
+  environment_class: docker
+  cwd: /testbed
+  env:
+    PIP_NO_INDEX: '1'
+    UV_OFFLINE: '1'
+    GOPROXY: 'off'
+    OPENBLAS_NUM_THREADS: '1'
+    OMP_NUM_THREADS: '1'
+    PATH: /testbed/.venv/bin:/root/.venv/bin:/usr/local/go/bin:/opt/miniconda3/envs/testbed/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  timeout: 300
+  run_args:
+  - --network=none
+  - --pull=never
+  anti_hack_cleanup: false
+  git_leak_prevention: none
+model:
+  model_name: deepseek-flash
+  protocol: chat
+  record_requests: true
+  model_kwargs:
+    base_url: https://api.deepseek.com/v1
+    api_key: ${LEAF_TEACHER_API_KEY}
+    timeout: 7200
+    max_retries: 0
+    max_tokens: 8192
+    reasoning_effort: low
+    top_p: 0.95
+    extra_body:
+      thinking:
+        type: enabled

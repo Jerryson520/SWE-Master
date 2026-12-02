@@ -188,6 +188,10 @@ uv pip install ./swesmith-0.0.7-py3-none-any.whl
 ### Inference
 - We have built our project upon the [R2E-Gym](https://github.com/R2E-Gym/R2E-Gym) framework and conducted further development. **For parameter details, see [Parameter Description](./R2E-Gym/rollout_foundation_model/readme.md)**
 
+For teacher rollouts with MiMoAgent, see the [Python runtime setup](./mimo-runtime/README.md)
+and the [R2E-Gym](./R2E-Gym/scripts/README_mimo_teacher.md) and
+[SWE-smith](./R2E-Gym/scripts/README_mimo_swesmith.md) run guides.
+
 #### Standard Inference
 ```bash 
 # Batch generation
