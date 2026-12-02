@@ -1,0 +1,12 @@
+{
+  "upstream_commit": "4917fe6f8639c0987042fc8599930006790931bf",
+  "upstream_url": "https://github.com/huggingface/trl/blob/4917fe6f8639c0987042fc8599930006790931bf/trl/chat_templates/qwen3_5_think_training.jinja",
+  "license": "Apache-2.0",
+  "license_file": "LICENSE-TRL",
+  "upstream_sha256": "f2ca89199b6b8999c47fa4468bb86e0e789cead93b835aab9a3793ff4efe4f9d",
+  "training_template_sha256": "f2ca89199b6b8999c47fa4468bb86e0e789cead93b835aab9a3793ff4efe4f9d",
+  "serving_template_sha256": "3d4619ac8e9f1e4d807f293aa1961273bf1796b0d7ebf5395d007601683bee72",
+  "training_template_modified": false,
+  "serving_derivation": "Remove only generation/endgeneration tags; rendered text unchanged.",
+  "accepted_exception": "Empty reasoning: generation prompt newline token 198 becomes merged double-newline token 271 in complete rendered turn; preserve official TRL behavior. All other prefix differences fail audit."
+}

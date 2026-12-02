@@ -63,6 +63,9 @@ You can find all the trained models [**Here**](https://huggingface.co/collection
 
 # ✨ Training Recipe for SWE-Master
 ## Data Curation and SFT
+
+See the [MiMo-to-OpenRLHF SFT pipeline](OpenRLHF_SFT/SFT_data_pre_process/MIMO_SFT_PIPELINE.md) to convert scored R2E-Gym and SWE-smith teacher rollouts into audited Qwen3.5 training data.
+
 We integrate multiple open-source SWE datasets packaged with Docker environments and generate rollouts with teacher models, then apply filtering to produce SFT-ready trajectories. The statistical metrics are shown below:
 
 | Dataset | Source | #Samples | #Images | #Repos | Resolved Inst. | Resolved Trajs. | Final SFT Trajs. |
