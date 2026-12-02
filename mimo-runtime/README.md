@@ -17,6 +17,7 @@ commands and inputs:
 
 - [R2E-Gym teacher rollouts](../R2E-Gym/scripts/README_mimo_teacher.md)
 - [SWE-smith teacher rollouts](../R2E-Gym/scripts/README_mimo_swesmith.md)
+- [SWE-bench Verified evaluation](../R2E-Gym/scripts/README_mimo_swebench_verified.md)
 
 To grade with a separate image, the teacher collectors invoke the native batch
 runner with `--skip-reward --export-patch`. The batch runner saves each
